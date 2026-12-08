@@ -1,8 +1,6 @@
 <?php
 namespace Xamplifier\Etl\Utilities;
 
-use Illuminate\Support\Facades\Log;
-
 /**
  * Inflector class helps in finding the different variation of a word.
  */

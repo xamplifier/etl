@@ -11,13 +11,13 @@ class Transformer
 
     /**
      * Transformer Entity
-     * @var \Xamplifier\Etl\Transformer\Entity;
+     * @var \Xamplifier\Etl\Transformer\Entity
      */
     protected $entity;
 
     /**
      * Extracted data
-     * @var array
+     * @var \stdClass
      */
     protected $extracted;
 
@@ -32,6 +32,13 @@ class Transformer
      * @var array
      */
     protected $enrichData;
+
+    /**
+     * Entity validator.
+     *
+     * @var EntityValidator
+     */
+    protected $validator;
 
     /**
      * Class constuctor
@@ -83,9 +90,9 @@ class Transformer
      * 'boolean'
      * Any other type will be ignored and typecasted to string.
      *
-     * @param  string $value Field value
+     * @param  mixed  $value Field value
      * @param  string $type  Field type
-     * @return string        Typecasted value
+     * @return mixed         Typecasted value
      */
     protected function typeCastValue($value, $type)
     {
@@ -97,9 +104,9 @@ class Transformer
             case 'array':
                 return (array) $value;
             case 'integer':
-                return (integer) $value;
+                return (int) $value;
             case 'boolean':
-                return (boolean) $value;
+                return (bool) $value;
             case 'date':
                 return Carbon::parse($value);
             case 'string':
@@ -120,20 +127,14 @@ class Transformer
             return $fields[$field]['type'];
         }
 
-        $type = gettype($value);
-        if ($type) {
-            return $type;
-        }
-
-        return 'string';
+        return gettype($value);
     }
 
     /**
      * Returns the field value from the row.
      *
      * @param  array  $row       CSV row
-     * @param  string $field     field name
-     * @param  string $variedKey variation key
+     * @param  string $fieldName Field name
      * @return string|null       Field's value
      */
     protected function getFieldValue(array $row, string $fieldName)

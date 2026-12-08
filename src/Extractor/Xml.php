@@ -10,11 +10,13 @@ class Xml
 {
     protected $result;
 
-    public function __construct(string $filename = nul)
+    public function __construct(?string $filename = null)
     {
-        $this->setData();
         $this->result = new stdClass;
-        $filename = file_get_contents($filename);
+        if ($filename !== null) {
+            file_get_contents($filename);
+        }
+        $this->setData();
     }
 
     public function setData() :void
@@ -24,6 +26,6 @@ class Xml
 
     public function getData() :stdClass
     {
-        //code omitted
+        return $this->result;
     }
 }

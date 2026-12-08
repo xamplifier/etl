@@ -14,7 +14,7 @@ class Loader
         $this->entities = $entities;
 
         if (!$this->entities->count()) {
-            return false;
+            return;
         }
         $this->setModels($config['models']);
         $this->process();
@@ -52,10 +52,6 @@ class Loader
     {
         if (!$models) {
             throw new RuntimeException('Please enter models in the \'etl\' config to proceed');
-        }
-
-        if (!is_array($models)) {
-            throw new RuntimeException('Models SHOULD be an array.');
         }
 
         if (!isset($models['pass']) && !isset($models['fail'])) {

@@ -1,9 +1,9 @@
 <?php
 namespace Xamplifier\Etl\Transformer;
 
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Validator;
 
+#[\AllowDynamicProperties]
 class Entity
 {
     /**
@@ -68,7 +68,7 @@ class Entity
      *
      * @throws \InvalidArgumentException When The type of parameter is not a string.
      *                                        When the property is not valid.
-     * @param  string $prop Property value
+     * @param  mixed $prop Property value
      * @return string|bool
      */
     public function getPropertyValue($prop)
@@ -272,7 +272,7 @@ class Entity
     /**
      * Get Validator errors
      *
-     * @return $errors
+     * @return mixed
      */
     public function getErrors()
     {

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PHP 8.3 / Laravel 10 / Carbon 2
+            php: '8.3'
+            illuminate: '^10.0'
+            carbon: '^2.72.6'
+          - name: PHP 8.3 / Laravel 13 / Carbon 3
+            php: '8.3'
+            illuminate: '^13.0'
+            carbon: '^3.8.4'
+          - name: PHP 8.4 / Laravel 13 / Carbon 3
+            php: '8.4'
+            illuminate: '^13.0'
+            carbon: '^3.8.4'
+          - name: PHP 8.5 / Laravel 13 / Carbon 3
+            php: '8.5'
+            illuminate: '^13.0'
+            carbon: '^3.8.4'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate Composer manifest
+        run: composer validate --strict --no-check-publish
+
+      - name: Resolve tested dependency combination
+        run: >-
+          composer update
+          --with "illuminate/support:${{ matrix.illuminate }}"
+          --with "illuminate/validation:${{ matrix.illuminate }}"
+          --with "nesbot/carbon:${{ matrix.carbon }}"
+          --no-interaction
+          --no-progress
+          --prefer-dist
+
+      - name: Verify platform requirements
+        run: composer check-platform-reqs
+
+      - name: Audit dependencies
+        run: composer audit --locked
+
+      - name: Run tests
+        run: composer test
+
+      - name: Run static analysis
+        run: composer analyse

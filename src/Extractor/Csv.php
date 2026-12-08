@@ -23,7 +23,10 @@ class Csv implements Extractor
 
     public function __construct($filename)
     {
-        $this->csv = Reader::createFromPath($filename, 'r');
+        $this->csv = Reader::from($filename, 'r');
+        // Preserve League CSV's historical escape behavior while making it explicit
+        // for PHP 8.4+.
+        $this->csv->setEscape('\\');
         $this->result = new stdClass;
 
         $this->setData();

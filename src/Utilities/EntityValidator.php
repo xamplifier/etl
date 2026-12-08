@@ -1,7 +1,7 @@
 <?php
 namespace Xamplifier\Etl\Utilities;
 
-use Validator;
+use Illuminate\Support\Facades\Validator;
 use \Xamplifier\Etl\Transformer\Entity;
 
 class EntityValidator
