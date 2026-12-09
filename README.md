@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- PHP 8.1.2 or newer
+- PHP 8.3 or newer (tested on PHP 8.3 through 8.5)
 - Laravel / Illuminate 10 through 13
 - League CSV 9.28.1 or newer
 - Carbon 2.72.6 or Carbon 3.8.4 or newer
